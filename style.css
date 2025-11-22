@@ -2247,7 +2247,7 @@ body {
 /* ПЕРЕМЕЩАЕМ ТОРТИК НИЖЕ В АДАПТИВЕ */
 @media (max-width: 768px) {
     #contact .activator-container {
-        top: 60px !important; /* Было 40px - поднимаем ниже */
+        top: 75px !important; /* Было 40px - поднимаем ниже */
         right: 30px !important;
     }
 }
@@ -2262,4 +2262,149 @@ body {
 /* ЗАПРЕТ ПРОКРУТКИ ПРИ ОТКРЫТОМ МЕНЮ */
 body.menu-open {
     overflow: hidden;
+}
+
+
+/**/
+/* ФИКСАЦИЯ КОНТЕНТА ПО ЦЕНТРУ В АДАПТИВЕ */
+@media (max-width: 768px) {
+    /* ЦЕНТРИРОВАНИЕ ВСЕХ ОСНОВНЫХ КОНТЕЙНЕРОВ */
+    .container,
+    .achievements-container,
+    .portfolio-container,
+    .technologies-container,
+    .contact-container,
+    .footer-container {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    
+    /* ЦЕНТРИРОВАНИЕ ВСЕХ СЕКЦИЙ */
+    .hero,
+    .achievements-section,
+    .portfolio-section,
+    .technologies-section,
+    .contact-section {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    
+    /* ЦЕНТРИРОВАНИЕ ТЕКСТА */
+    .hero-content h1,
+    .hero-content h2,
+    .section-title,
+    .section-subtitle {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    
+    /* ЦЕНТРИРОВАНИЕ КОНТЕНТА В ГЕРОЙ СЕКЦИИ */
+    .hero-content p {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: center !important;
+    }
+    
+    /* ЦЕНТРИРОВАНИЕ КНОПОК */
+    .hero-buttons {
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    /* ЦЕНТРИРОВАНИЕ КАРТОЧЕК */
+    .portfolio-grid,
+    .technologies-grid {
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    /* ФИКС ДЛЯ ВЫХОДА ЗА ГРАНИЦЫ */
+    body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+    
+    * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* ДОПОЛНИТЕЛЬНЫЙ ФИКС ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ */
+@media (max-width: 480px) {
+    .container,
+    .achievements-container,
+    .portfolio-container,
+    .technologies-container,
+    .contact-container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+    
+    /* ПРИНУДИТЕЛЬНОЕ ЦЕНТРИРОВАНИЕ ВСЕГО ТЕКСТА */
+    body, 
+    h1, h2, h3, h4, h5, h6,
+    p, span, div, li {
+        text-align: center !important;
+    }
+}
+
+/* ЭКСТРЕННЫЙ ФИКС ЕСЛИ ВСЁ РАВНО СЪЕЗЖАЕТ */
+@media (max-width: 768px) {
+    html, body {
+        width: 100% !important;
+        overflow-x: hidden !important;
+        position: relative !important;
+    }
+    
+    body > * {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ===== ИСПРАВЛЕНИЕ РАЗМЕРА РОБОТА В ДОСТИЖЕНИЯХ ===== */
+#achievements .robot-gigachat .gigachat-image {
+    width: 280px !important;
+    height: 280px !important;
+}
+
+/* ПЕРЕОПРЕДЕЛЯЕМ РАЗМЕРЫ ТОЛЬКО ДЛЯ МОБИЛЬНОЙ ВЕРСИИ */
+@media (max-width: 768px) {
+    #achievements .robot-gigachat .gigachat-image {
+        width: 160px !important;  /* Как у других роботов в мобильной версии */
+        height: 160px !important;
+    }
+    
+    /* Позиционирование робота в достижениях на мобильных */
+    #achievements .robot-gigachat {
+        top: 100px !important;    /* Как в других секциях */
+        right: 10px !important;   /* Как в других секциях */
+        left: auto !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #achievements .robot-gigachat .gigachat-image {
+        width: 140px !important;  /* Как у других роботов на маленьких экранах */
+        height: 140px !important;
+    }
+    
+    #achievements .robot-gigachat {
+        top: 80px !important;     /* Как в других секциях */
+        right: 10px !important;   /* Как в других секциях */
+    }
 }
