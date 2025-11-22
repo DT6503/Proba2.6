@@ -1880,40 +1880,14 @@ body {
 }
 
 /* ===== ИСПРАВЛЕНИЕ АДАПТИВА ===== */
-
-/* Планшеты */
-@media (max-width: 1024px) {
-    .container {
-        padding: 0 1.5rem;
-        gap: 3rem;
-    }
-    
-    .hero-content h1 {
-        font-size: 2.8rem;
-    }
-    
-    .technologies-grid {
-        grid-template-columns: 1fr !important;
-        gap: 1.5rem;
-    }
-    
-    .tech-card {
-        width: 100%;
-        max-width: 100%;
-    }
-    
-    .footer-main {
-        grid-template-columns: 1fr 1fr;
-    }
-    
-    .cookie-container {
-        right: 50px !important;
-        top: 150px !important;
-    }
-}
-
-/* Мобильные устройства */
+/* ЧИСТЫЙ АДАПТИВ БЕЗ КОНФЛИКТОВ */
 @media (max-width: 768px) {
+    /* БАЗОВЫЕ ИСПРАВЛЕНИЯ ДЛЯ ВСЕГО САЙТА */
+    body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+    
     /* HEADER */
     .nav {
         padding: 0 1rem;
@@ -1947,18 +1921,26 @@ body {
     }
     
     /* HERO SECTION */
+    .hero {
+        padding: 80px 0 40px;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+    
     .container {
         flex-direction: column;
         text-align: center;
-        gap: 2.5rem;
-        min-height: auto;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
+        gap: 2rem;
+        padding: 0 1.5rem;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 100%;
     }
     
     .hero-content {
         width: 100%;
-        padding: 0;
+        order: 2;
     }
     
     .hero-content h1 {
@@ -1972,20 +1954,18 @@ body {
     }
     
     .hero-content p {
-        margin-left: auto;
-        margin-right: auto;
-        padding-left: 1rem;
-        border-left-width: 2px;
+        margin: 0 auto 2rem;
+        padding: 0 1rem 0 1.5rem;
         text-align: left;
         max-width: 100%;
     }
     
     .hero-image {
-        flex: 0 0 300px;
-        order: -1;
+        flex: none;
         width: 100%;
-        max-width: 400px;
+        max-width: 300px;
         margin: 0 auto;
+        order: 1;
     }
     
     .hero-image img {
@@ -1995,23 +1975,24 @@ body {
     .hero-buttons {
         justify-content: center;
         flex-wrap: wrap;
-        width: 100%;
     }
     
     .btn {
-        width: auto;
         min-width: 200px;
+        justify-content: center;
     }
     
-    /* SECTIONS */
+    /* СЕКЦИИ */
     .section-title {
         font-size: 2.5rem;
         margin-bottom: 2rem;
+        text-align: center;
     }
     
     .section-subtitle {
         font-size: 1.1rem;
         margin-bottom: 2.5rem;
+        text-align: center;
         padding: 0 1rem;
     }
     
@@ -2025,47 +2006,46 @@ body {
     .portfolio-card {
         width: 100%;
         max-width: 400px;
-        min-height: auto;
-        padding: 1.5rem;
-    }
-    
-    .project-emoji {
-        font-size: 2.5rem;
     }
     
     /* TECHNOLOGIES */
     .technologies-grid {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr;
         gap: 1.5rem;
     }
     
     .tech-card {
-        padding: 2rem 1.5rem;
         width: 100%;
-        max-width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
     }
     
-    .tech-title {
-        font-size: 1.3rem;
-    }
-    
-    /* ACHIEVEMENTS */
+    /* ACHIEVEMENTS - УБИРАЕМ ЛИНИИ */
     .achievements-timeline::before {
-        left: 25px;
+        display: none;
+    }
+    
+    .badge-line {
+        display: none;
+    }
+    
+    .achievement-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
     
     .achievement-badge {
-        margin-right: 1.5rem;
-    }
-    
-    .badge-icon {
-        width: 50px;
-        height: 50px;
-        font-size: 1.2rem;
+        margin-right: 0;
+        margin-bottom: 1rem;
     }
     
     .achievement-content {
-        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .achievement-item:hover .achievement-content {
+        transform: none;
     }
     
     /* CONTACT */
@@ -2074,21 +2054,17 @@ body {
         gap: 2.5rem;
     }
     
-    .contact-form-container {
-        padding: 2rem;
-    }
-    
-    .contact-card {
-        flex-direction: column;
-        text-align: center;
-        padding: 1.25rem;
+    .contact-form-container,
+    .contact-info {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
     }
     
     /* FOOTER */
     .footer-main {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 2rem;
     }
     
     .footer-logo {
@@ -2104,7 +2080,7 @@ body {
         gap: 1rem;
     }
     
-    /* HIDE ELEMENTS ON MOBILE */
+    /* СКРЫВАЕМ ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ */
     .photo-pattern,
     .side-image,
     .pattern-photo[data-vertical],
@@ -2115,310 +2091,27 @@ body {
         display: none;
     }
     
-    /* АДАПТИВ ДЛЯ РОБОТОВ И АКТИВАТОРОВ */
+    /* АКТИВАТОРЫ И РОБОТЫ */
     .activator-emoji {
-        font-size: 32px !important;
+        font-size: 28px;
     }
     
     .cookie-emoji {
-        font-size: 32px !important;
+        font-size: 28px;
     }
     
     .cookie-container {
-        right: 20px !important;
-        top: 100px !important;
+        right: 20px;
+        top: 100px;
     }
     
-    .gigachat-image {
-        width: 140px !important;
-        height: 140px !important;
-    }
-    
-    /* КОРРЕКТИРОВКИ ПОЗИЦИЙ АКТИВАТОРОВ */
-    #technologies .activator-container {
-        top: 100px !important;
-        left: 20px !important;
-    }
-
-    #contact .activator-container {
-        top: 50px !important;
-        right: 20px !important;
-    }
-
-    #achievements .activator-container {
-        top: 50px !important;
-        right: 20px !important;
-    }
-    
-    /* РОБОТЫ */
-    #technologies .robot-gigachat {
-        top: 150px !important;
-        right: -100px !important;
-    }
-    
-    #portfolio .robot-gigachat {
-        bottom: 10px !important;
-        right: 400px !important;
-    }
-    
-    #home .robot-gigachat {
-        top: auto !important;
-        left: 40px !important;
-        bottom: 30px !important;
-        right: auto !important;
-    }
-    
-    .robot-gigachat,
-    .robot-gigachat.active {
-        filter: none !important;
-        box-shadow: none !important;
-    }
-    
-    .robot-trail {
-        display: none;
-    }
-}
-
-/* Маленькие мобильные */
-@media (max-width: 480px) {
-    /* HERO SECTION - УЛУЧШЕННАЯ ВЕРСИЯ */
-    .hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 80px 0 40px;
-    }
-    
-    .container {
-        flex-direction: column;
-        text-align: center;
-        gap: 2rem;
-        min-height: auto;
-        padding: 0 1.5rem;
-        margin: 0 auto;
-        justify-content: center;
-    }
-    
-    .hero-content {
-        width: 100%;
-        padding: 0;
-        align-items: center;
-        order: 2;
-    }
-    
-    .hero-content h1 {
-        font-size: 2.5rem;
-        text-align: center;
-        line-height: 1.2;
-        margin-bottom: 1rem;
-    }
-    
-    .hero-content h2 {
-        font-size: 1.3rem;
-        text-align: center;
-        margin-bottom: 1.5rem;
-    }
-    
-    .hero-content p {
-        margin: 0 auto 2rem;
-        padding: 0 1rem 0 1.5rem;
-        border-left-width: 3px;
-        text-align: left;
-        max-width: 100%;
-        font-size: 1.1rem;
-        line-height: 1.6;
-    }
-    
-    .hero-image {
-        flex: 0 0 auto;
-        width: 100%;
-        max-width: 320px;
-        margin: 0 auto 2rem;
-        order: 1;
-    }
-    
-    .hero-image img {
-        height: 320px;
-        width: 100%;
-        object-fit: cover;
-    }
-    
-    .hero-buttons {
-        justify-content: center;
-        flex-wrap: wrap;
-        width: 100%;
-        gap: 0.8rem;
-        margin-bottom: 1.5rem;
-    }
-    
-    .btn {
-        width: auto;
-        min-width: 200px;
-        justify-content: center;
-        padding: 1rem 2rem;
-        font-size: 1rem;
-    }
-    
-    .social-links {
-        justify-content: center;
-        gap: 0.8rem;
-    }
-    /* SECTIONS */
-    .section-title {
-        font-size: 2rem;
-        margin-bottom: 1.5rem;
-    }
-    
-    .section-subtitle {
-        font-size: 1rem;
-        margin-bottom: 2rem;
-    }
-    
-    /* PORTFOLIO */
-    .portfolio-card {
-        min-height: auto;
-        padding: 1.25rem;
-    }
-    
-    .portfolio-title {
-        font-size: 1.2rem;
-    }
-    
-    /* ACHIEVEMENTS */
-    .achievement-item {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-bottom: 2rem;
-    }
-    
-    .achievement-badge {
-        margin-right: 0;
-        margin-bottom: 1rem;
-    }
-    
-    .badge-line {
-        display: none;
-    }
-    
-    .achievements-timeline::before {
-        display: none;
-    }
-    
-    .achievement-content {
-        padding: 1.25rem;
-    }
-    
-    /* TECHNOLOGIES */
-    .tech-card {
-        padding: 1.5rem 1.25rem;
-    }
-    
-    .tech-icon {
-        width: 60px;
-        height: 60px;
-    }
-    
-    /* АДАПТИВ ДЛЯ РОБОТОВ И АКТИВАТОРОВ */
-    .activator-emoji {
-        font-size: 28px !important;
-    }
-    
-    .cookie-emoji {
-        font-size: 28px !important;
-    }
-    
-    .cookie-container {
-        right: 15px !important;
-        top: 80px !important;
-    }
-    
-    .gigachat-image {
-        width: 120px !important;
-        height: 120px !important;
-    }
-    
-    #technologies .activator-container {
-        top: 80px !important;
-        left: 15px !important;
-    }
-    
-    #technologies .robot-gigachat {
-        top: 70px !important;
-        right: 15px !important;
-    }
-    
-    #portfolio .robot-gigachat {
-        bottom: 25px !important;
-        right: 15px !important;
-    }
-}
-
-/* Запрет прокрутки при открытом меню */
-body.menu-open {
-    overflow: hidden;
-}
-
-/* FIX FOR TOUCH DEVICES */
-@media (hover: none) and (pointer: coarse) {
-    .btn:hover,
-    .social-links a:hover,
-    .portfolio-card:hover,
-    .tech-card:hover,
-    .contact-card:hover,
-    .social-contact-link:hover,
-    .social-link:hover {
-        transform: none !important;
-    }
-    
-    .hero-image:hover img {
-        transform: none;
-    }
-}
-
-.footer-links a:hover {
-    padding-left: 0 !important;
-}
-
-/* ИСПРАВЛЕНИЕ КОНФЛИКТУЮЩИХ МЕДИА-ЗАПРОСОВ */
-@media (max-width: 768px) {
-    /* ACHIEVEMENTS - УБИРАЕМ ДВОЙНУЮ ЛИНИЮ */
-    .achievements-timeline::before {
-        display: none !important; /* УБИРАЕМ ОСНОВНУЮ ЛИНИЮ */
-    }
-    
-    .badge-line {
-        display: none !important; /* УБИРАЕМ ЛИНИИ БЭЙДЖЕЙ */
-    }
-    
-    .achievement-item {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        margin-bottom: 2rem;
-    }
-    
-    .achievement-badge {
-        margin-right: 0;
-        margin-bottom: 1rem;
-    }
-    
-    .achievement-content {
-        width: 100%;
-        text-align: center;
-    }
-    
-    .achievement-item:hover .achievement-content {
-        transform: none !important; /* УБИРАЕМ СДВИГ ПРИ НАВЕДЕНИИ */
-    }
-    
-    /* РОБОТЫ - ДЕЛАЕМ ОДИНАКОВЫМИ */
+    /* РОБОТЫ - ОДИНАКОВЫЙ РАЗМЕР */
     .robot-gigachat .gigachat-image {
-        width: 160px !important;
-        height: 160px !important;
+        width: 160px;
+        height: 160px;
     }
     
-    /* ОБНОВЛЕННЫЕ ПОЗИЦИИ РОБОТОВ */
+    /* ПОЗИЦИИ РОБОТОВ */
     #home .robot-gigachat {
         bottom: 30px;
         right: 20px;
@@ -2443,38 +2136,130 @@ body.menu-open {
         bottom: 30px;
         left: 20px;
     }
+    
+    .robot-trail {
+        display: none;
+    }
 }
 
+/* ОСНОВНОЙ АДАПТИВ ДЛЯ ВСЕХ МОБИЛЬНЫХ */
+@media (max-width: 768px) {
+    /* РОБОТ В ПОРТФОЛИО - ОДИН РАЗ И НАВСЕГДА */
+    #portfolio .robot-gigachat {
+        bottom: 7px;
+        left: 20% !important;
+        right: auto !important;
+    }
+
+  #technologies .robot-gigachat {
+        top: 160px;
+        right: 30% !important;
+        left: auto !important;
+    }
+
+
+}
+
+/* МАЛЕНЬКИЕ МОБИЛЬНЫЕ */
 @media (max-width: 480px) {
-    /* РОБОТЫ ЕЩЕ МЕНЬШЕ НА МАЛЕНЬКИХ ЭКРАНАХ */
-    .robot-gigachat .gigachat-image {
-        width: 140px !important;
-        height: 140px !important;
+    .container {
+        padding: 0 1rem;
     }
     
-    /* ОБНОВЛЕННЫЕ ПОЗИЦИИ ДЛЯ МАЛЕНЬКИХ ЭКРАНОВ */
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.1rem;
+    }
+    
+    .hero-content p {
+        font-size: 0.95rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .hero-image {
+        max-width: 280px;
+    }
+    
+    .hero-image img {
+        height: 280px;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    /* АКТИВАТОРЫ И РОБОТЫ */
+    .activator-emoji {
+        font-size: 24px;
+    }
+    
+    .cookie-emoji {
+        font-size: 24px;
+    }
+    
+    .cookie-container {
+        right: 15px;
+        top: 80px;
+    }
+    
+    .robot-gigachat .gigachat-image {
+        width: 140px;
+        height: 140px;
+    }
+    
+    /* ОБНОВЛЕННЫЕ ПОЗИЦИИ - УБИРАЕМ #portfolio ОТСЮДА */
     #home .robot-gigachat {
         bottom: 20px;
         right: 15px;
     }
     
-    #portfolio .robot-gigachat {
-        bottom: 15px;
-        right: 15px;
-    }
+    /* #portfolio .robot-gigachat УДАЛИЛА ЭТУ СТРОКУ ОТСЮДА */
     
     #achievements .robot-gigachat {
         top: 80px;
-        right: 15px;
+        right: 65px;
     }
     
-    #technologies .robot-gigachat {
-        top: 80px;
-        right: 15px;
-    }
+   
     
     #contact .robot-gigachat {
         bottom: 20px;
         left: 15px;
     }
+}
+
+/* ПЕРЕМЕЩАЕМ ТОРТИК НИЖЕ В АДАПТИВЕ */
+@media (max-width: 768px) {
+    #contact .activator-container {
+        top: 60px !important; /* Было 40px - поднимаем ниже */
+        right: 30px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #contact .activator-container {
+        top: 70px !important; /* Было 40px - поднимаем ниже */
+        right: 20px !important;
+    }
+}
+
+/* ЗАПРЕТ ПРОКРУТКИ ПРИ ОТКРЫТОМ МЕНЮ */
+body.menu-open {
+    overflow: hidden;
 }
